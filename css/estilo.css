@@ -1,0 +1,596 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: rgb(255, 248, 239);
+    color: #4a6A4A;
+}
+
+/* Tela de Login */
+body.pagina-login {
+    display: flex;
+    min-height: 100vh;
+}
+
+.pagina-login .imagem {
+    width: 60%;
+}
+
+.pagina-login .imagem img {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    display: block;
+}
+
+.pagina-login .formulario {
+    width: 40%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.pagina-login form {
+    width: 100%;
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.pagina-login h1 {
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.pagina-login label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+}
+
+.pagina-login input,
+.pagina-login button {
+    padding: 0.75rem;
+    font: inherit;
+    border-radius: 6px;
+}
+
+.pagina-login input {
+    border: 1px solid #ccc;
+}
+
+.pagina-login button {
+    margin-top: 0.5rem;
+    background: #4a6A4A;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.pagina-login .aviso-erro {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 0.75rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .pagina-login .imagem {
+        display: none;
+    }
+
+    .pagina-login .formulario {
+        width: 100%;
+    }
+}
+
+/* Cabeçalho */
+header {
+    background-color: #4a6A4A;
+    border-bottom: 2px solid #e5e7eb;
+    padding: 0 40px;
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: rgb(255, 248, 239);
+}
+
+nav {
+    display: flex;
+    gap: 32px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #d0d8d0;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+nav a.ativo {
+    color: rgb(255, 248, 239);
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: rgb(255, 248, 239);
+}
+
+/* Conteúdo Principal */
+main {
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 0 40px;
+}
+
+main.main-formulario {
+    max-width: 750px;
+    padding: 0 24px;
+}
+
+main.main-registro {
+    max-width: 800px;
+    padding: 0 24px;
+}
+
+.titulo-secao {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 24px;
+    color: #4a6A4A;
+}
+
+.voltar {
+    display: inline-block;
+    margin-bottom: 20px;
+    text-decoration: none;
+    color: #4a6A4A;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.voltar:hover {
+    text-decoration: underline;
+}
+
+/* Avisos */
+.aviso {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.aviso-ok {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.aviso-erro {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Pesquisa e Filtros */
+.barra-pesquisa {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 12px;
+    max-width: 500px;
+}
+
+.barra-pesquisa input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 16px;
+    color: #1f2937;
+    background-color: #ffffff;
+    border: 2px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+}
+
+.barra-pesquisa input:focus {
+    border-color: #4a6A4A;
+}
+
+.barra-pesquisa button {
+    background-color: #4a6A4A;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.barra-pesquisa button:hover {
+    background-color: #3b533b;
+}
+
+.filtros {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+}
+
+.filtro-btn {
+    background-color: #ffffff;
+    border: 2px solid #d1d5db;
+    color: #374151;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.filtro-btn.ativo {
+    background-color: #4a6A4A;
+    border-color: #4a6A4A;
+    color: #ffffff;
+}
+
+/* Grid de Livros */
+.bandeja {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 32px;
+}
+
+.bandeja.bandeja-emprestimos {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.cartao-livro {
+    background-color: #ffffff;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.cartao-livro[hidden],
+.mensagem-vazia[hidden] {
+    display: none !important;
+}
+
+.capa-placeholder {
+    background-color: #f3f4f6;
+    height: 360px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.capa-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.info-livro {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.topo-cartao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tag-genero {
+    font-size: 14px;
+    font-weight: bold;
+    color: #4a6A4A;
+    text-transform: uppercase;
+}
+
+.bandeja-emprestimos .tag-genero {
+    font-size: 13px;
+}
+
+.tag-classificacao {
+    font-size: 12px;
+    font-weight: bold;
+    background-color: #f3f4f6;
+    color: #374151;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+}
+
+.status {
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-transform: uppercase;
+}
+
+.status.ativo {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.status.pendente {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.titulo-livro {
+    font-size: 20px;
+    font-weight: bold;
+    color: #111827;
+}
+
+.autor-livro {
+    font-size: 16px;
+    color: #4b5563;
+}
+
+.bandeja-emprestimos .autor-livro {
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.editora-livro {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+.acoes-cartao {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.btn-emprestar,
+.btn-entregue {
+    background-color: #4a6A4A;
+    color: rgb(255, 248, 239);
+    border: none;
+    padding: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    transition: background-color 0.2s;
+}
+
+.btn-entregue {
+    padding: 12px;
+    margin-top: auto;
+}
+
+.btn-emprestar:hover,
+.btn-entregue:hover {
+    background-color: #3b533b;
+}
+
+.btn-editar {
+    background-color: #ffffff;
+    color: #4a6A4A;
+    border: 2px solid #4a6A4A;
+    padding: 8px 10px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-editar:hover {
+    background-color: #4a6A4A;
+    color: rgb(255, 248, 239);
+}
+
+.btn-excluir {
+    background-color: #b94a48;
+    color: rgb(255, 248, 239);
+    border: none;
+    padding: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+    transition: background-color 0.2s;
+}
+
+.btn-excluir:hover {
+    background-color: #9c3b39;
+}
+
+.mensagem-vazia {
+    grid-column: 1 / -1;
+    font-size: 16px;
+    color: #4b5563;
+}
+
+/* Empréstimos */
+.detalhes-emprestimo {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    color: #4b5563;
+    margin-bottom: 12px;
+}
+
+.bloco-dados {
+    background-color: #f9fafb;
+    padding: 8px 10px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 4px;
+}
+
+.detalhes-emprestimo span strong {
+    color: #1f2937;
+}
+
+/* Formulários (Cadastro, Edição e Registro de Empréstimo) */
+.cartao-formulario,
+.cartao-registro {
+    background-color: #ffffff;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.resumo-livro {
+    background-color: #fdfbf7;
+    border: 1px solid #d0d8d0;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.resumo-livro h3 {
+    font-size: 18px;
+    color: #111827;
+}
+
+.resumo-livro p {
+    font-size: 15px;
+    color: #4b5563;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo label {
+    font-size: 17px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.cartao-registro .campo label {
+    font-size: 16px;
+}
+
+.campo input[type="text"],
+.campo input[type="date"],
+.campo select {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 17px;
+    color: #1f2937;
+    background-color: #ffffff;
+    border: 2px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+}
+
+.campo input[type="text"]:focus,
+.campo input[type="date"]:focus,
+.campo select:focus {
+    border-color: #4a6A4A;
+}
+
+.campo input[type="file"] {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    color: #4b5563;
+    background-color: #f9fafb;
+    border: 2px dashed #9ca3af;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.capa-atual {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #4b5563;
+}
+
+.capa-atual img {
+    width: 64px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+}
+
+.linha-dupla {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 600px) {
+    .linha-dupla {
+        grid-template-columns: 1fr;
+    }
+}
+
+.btn-salvar {
+    margin-top: 8px;
+    background-color: #4a6A4A;
+    color: #ffffff;
+    border: none;
+    padding: 16px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.2s;
+}
+
+.btn-salvar:hover {
+    background-color: #3b533b;
+}
